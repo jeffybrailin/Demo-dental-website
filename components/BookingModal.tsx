@@ -207,18 +207,18 @@ export function BookingModal({ request, existing, onClose, onSave }: BookingModa
         aria-modal="true"
         aria-labelledby="booking-title"
         data-testid="booking-modal"
-        className="flex max-h-[min(780px,100dvh)] w-full max-w-xl flex-col overflow-hidden rounded-t-[1.75rem] border border-line bg-white shadow-2xl sm:max-h-[min(780px,calc(100dvh-3rem))] sm:rounded-[1.75rem]"
+        className="flex max-h-[min(780px,100dvh)] w-full max-w-xl flex-col overflow-hidden rounded-t-[2px] border border-line bg-white sm:max-h-[min(780px,calc(100dvh-3rem))] sm:rounded-[2px]"
       >
         <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">
           <div>
-            <p className="text-[11px] tracking-[0.18em] text-gold-deep uppercase">
+            <p className="num text-[11px] tracking-[0.18em] text-gold uppercase">
               Step {step} of 4 · {stepNames[step - 1]}
             </p>
-            <h2 id="booking-title" className="mt-1 text-xl font-medium tracking-tight">
+            <h2 id="booking-title" className="mt-1 font-serif text-3xl leading-[0.98]">
               {step === 4 ? "You are on the book" : editingId ? "Reschedule this visit" : "Book an appointment"}
             </h2>
           </div>
-          <button type="button" onClick={onClose} className="grid h-10 w-10 place-items-center rounded-full border border-line" aria-label="Close booking">
+          <button type="button" onClick={onClose} className="grid h-10 w-10 place-items-center border border-line" aria-label="Close booking">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -240,7 +240,7 @@ export function BookingModal({ request, existing, onClose, onSave }: BookingModa
                           setDoctorId("");
                           setError("");
                         }}
-                        className={`rounded-2xl border px-4 py-3 text-left text-sm ${selected ? "border-teal bg-teal/5" : "border-line"}`}
+                        className={`border px-4 py-3 text-left text-sm ${selected ? "border-obsidian bg-white" : "border-line"}`}
                       >
                         {item.name}
                       </button>
@@ -259,13 +259,13 @@ export function BookingModal({ request, existing, onClose, onSave }: BookingModa
                         type="button"
                         aria-pressed={selected}
                         onClick={() => chooseTreatment(item.id)}
-                        className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left ${selected ? "border-teal bg-teal/5" : "border-line"}`}
+                        className={`flex items-center justify-between gap-3 border px-4 py-3 text-left ${selected ? "border-obsidian bg-white" : "border-line"}`}
                       >
                         <span>
-                          <span className="block text-sm font-medium">{item.name}</span>
+                          <span className="block font-serif text-lg leading-[0.98]">{item.name}</span>
                           <span className="block text-xs text-mist">{item.category}</span>
                         </span>
-                        <span className="shrink-0 text-sm">{priceLabel(item)}</span>
+                        <span className="num shrink-0 text-sm font-semibold">{priceLabel(item)}</span>
                       </button>
                     );
                   })}
@@ -277,7 +277,7 @@ export function BookingModal({ request, existing, onClose, onSave }: BookingModa
           {step === 2 && treatment ? (
             <div className="space-y-6">
               <p className="text-sm text-mist">
-                {branch?.name} · {treatment.name} · {priceLabel(treatment)}
+                <span className="num">{branch?.name} · {treatment.name} · {priceLabel(treatment)}</span>
               </p>
               <fieldset>
                 <legend className="text-[11px] tracking-[0.18em] text-gold-deep uppercase">MDS specialist</legend>
@@ -291,10 +291,10 @@ export function BookingModal({ request, existing, onClose, onSave }: BookingModa
                         type="button"
                         aria-pressed={selected}
                         onClick={() => chooseDoctor(doctor.id)}
-                        className={`rounded-2xl border px-4 py-3 text-left ${selected ? "border-teal bg-teal/5" : "border-line"}`}
+                        className={`border px-4 py-3 text-left ${selected ? "border-obsidian bg-white" : "border-line"}`}
                       >
-                        <span className="block text-sm font-medium">Dr. {doctor.name}</span>
-                        <span className="mt-0.5 block text-xs text-mist">
+                        <span className="block font-serif text-lg leading-[0.98]">Dr. {doctor.name}</span>
+                        <span className="num mt-0.5 block text-xs text-mist">
                           {doctor.qualifications} · DCI {doctor.dci}
                         </span>
                         <span className="mt-0.5 block text-xs text-mist">{home?.name}</span>
@@ -318,10 +318,10 @@ export function BookingModal({ request, existing, onClose, onSave }: BookingModa
                           setTime("");
                           setError("");
                         }}
-                        className={`min-w-[4.5rem] rounded-2xl border px-3 py-2 text-center ${selected ? "border-obsidian bg-obsidian text-white" : "border-line"}`}
+                        className={`num min-w-[4.5rem] border px-3 py-2 text-center ${selected ? "border-obsidian bg-obsidian text-white" : "border-line"}`}
                       >
                         <span className="block text-[11px] uppercase">{day.weekday}</span>
-                        <span className="mt-1 block text-lg font-medium tracking-tight">{day.date}</span>
+                        <span className="mt-1 block text-lg">{day.date}</span>
                         <span className="block text-[11px]">{day.month}</span>
                       </button>
                     );
@@ -340,22 +340,22 @@ export function BookingModal({ request, existing, onClose, onSave }: BookingModa
           {step === 3 && treatment ? (
             <div className="space-y-4">
               <p className="text-sm leading-6 text-mist">
-                {treatment.name} with {getDoctor(doctorId)?.shortName} · {branch?.name} · {date ? formatLongDate(date) : ""} at {time}
+                <span className="num">{treatment.name} with {getDoctor(doctorId)?.shortName} · {branch?.name} · {date ? formatLongDate(date) : ""} at {time}</span>
               </p>
               <label className="block text-sm">
                 <span className="text-mist">Patient name</span>
-                <input value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" className="mt-1.5 w-full rounded-2xl border border-line bg-alabaster px-4 py-3 outline-none" placeholder="Kavitha Raman" />
+                <input value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" className="mt-1.5 w-full rounded-[2px] border border-line bg-alabaster px-4 py-3 outline-none" placeholder="Kavitha Raman" />
               </label>
               <label className="block text-sm">
                 <span className="text-mist">Mobile</span>
-                <span className="mt-1.5 flex overflow-hidden rounded-2xl border border-line bg-alabaster">
-                  <span className="grid place-items-center px-3 text-sm text-mist">+91</span>
+                <span className="mt-1.5 flex overflow-hidden rounded-[2px] border border-line bg-alabaster">
+                  <span className="num grid place-items-center border-r border-line px-3 text-sm text-mist">+91</span>
                   <input
                     value={phone}
                     onChange={(event) => setPhone(event.target.value.replace(/\D/g, "").slice(0, 10))}
                     inputMode="numeric"
                     autoComplete="tel"
-                    className="w-full bg-transparent px-2 py-3 outline-none"
+                    className="num w-full bg-transparent px-3 py-3 outline-none"
                     placeholder="9840012345"
                     aria-label="10-digit Indian mobile number"
                   />
@@ -363,28 +363,28 @@ export function BookingModal({ request, existing, onClose, onSave }: BookingModa
               </label>
               <label className="block text-sm">
                 <span className="text-mist">Age</span>
-                <input value={age} onChange={(event) => setAge(event.target.value.replace(/\D/g, "").slice(0, 3))} inputMode="numeric" className="mt-1.5 w-full rounded-2xl border border-line bg-alabaster px-4 py-3 outline-none" placeholder="34" />
+                <input value={age} onChange={(event) => setAge(event.target.value.replace(/\D/g, "").slice(0, 3))} inputMode="numeric" className="num mt-1.5 w-full rounded-[2px] border border-line bg-alabaster px-4 py-3 outline-none" placeholder="34" />
               </label>
               <label className="block text-sm">
                 <span className="text-mist">Notes</span>
-                <textarea value={notes} onChange={(event) => setNotes(event.target.value)} rows={3} maxLength={400} className="mt-1.5 w-full resize-none rounded-2xl border border-line bg-alabaster px-4 py-3 outline-none" placeholder="A date you are travelling, or a tooth that has been hurting." />
+                <textarea value={notes} onChange={(event) => setNotes(event.target.value)} rows={3} maxLength={400} className="mt-1.5 w-full resize-none rounded-[2px] border border-line bg-alabaster px-4 py-3 outline-none" placeholder="A date you are travelling, or a tooth that has been hurting." />
               </label>
             </div>
           ) : null}
 
           {step === 4 && receipt ? (
             <div className="space-y-5">
-              <div className="rounded-[1.5rem] border border-line bg-alabaster px-5 py-6">
-                <p className="text-[11px] tracking-[0.18em] text-gold-deep uppercase">Booking ID</p>
-                <p data-testid="booking-receipt" className="mt-2 text-4xl font-medium tracking-tight">
+              <div className="border border-line bg-alabaster px-5 py-6">
+                <p className="num text-[11px] tracking-[0.18em] text-gold uppercase">Booking ID</p>
+                <p data-testid="booking-receipt" className="num mt-2 text-4xl leading-none">
                   {receipt.id}
                 </p>
-                <dl className="mt-5 space-y-2 text-sm">
+                <dl className="mt-5 text-sm">
                   <Row label="Treatment" value={receipt.treatmentName} />
                   <Row label="Specialist" value={receipt.doctorName} />
                   <Row label="Branch" value={receipt.branchName} />
-                  <Row label="When" value={`${formatLongDate(receipt.date)} · ${receipt.time}`} />
-                  <Row label="Patient" value={`${receipt.name} · ${formatMobile(receipt.phone)} · ${receipt.age} yrs`} />
+                  <Row label="When" value={`${formatLongDate(receipt.date)} · ${receipt.time}`} mono />
+                  <Row label="Patient" value={`${receipt.name} · ${formatMobile(receipt.phone)} · ${receipt.age} yrs`} mono />
                 </dl>
               </div>
               <p className="flex items-start gap-2 text-sm leading-6 text-mist">
@@ -396,7 +396,7 @@ export function BookingModal({ request, existing, onClose, onSave }: BookingModa
                 href={receiptWhatsapp(receipt)}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-obsidian px-5 py-3 text-sm font-medium text-white hover:bg-teal"
+                className="inline-flex w-full items-center justify-center gap-2 bg-obsidian px-5 py-3 text-sm text-white hover:bg-teal"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden />
                 Send Receipt to WhatsApp
@@ -420,24 +420,24 @@ export function BookingModal({ request, existing, onClose, onSave }: BookingModa
               <span />
             )}
             {step === 1 ? (
-              <button type="button" data-testid="booking-next" onClick={continueBranch} className="rounded-full bg-obsidian px-5 py-2.5 text-sm font-medium text-white hover:bg-teal">
+              <button type="button" data-testid="booking-next" onClick={continueBranch} className="bg-obsidian px-5 py-2.5 text-sm text-white hover:bg-teal">
                 Continue
               </button>
             ) : null}
             {step === 2 ? (
-              <button type="button" data-testid="booking-next" onClick={continueSchedule} className="rounded-full bg-obsidian px-5 py-2.5 text-sm font-medium text-white hover:bg-teal">
+              <button type="button" data-testid="booking-next" onClick={continueSchedule} className="bg-obsidian px-5 py-2.5 text-sm text-white hover:bg-teal">
                 Continue
               </button>
             ) : null}
             {step === 3 ? (
-              <button type="button" data-testid="booking-next" onClick={submit} className="rounded-full bg-obsidian px-5 py-2.5 text-sm font-medium text-white hover:bg-teal">
+              <button type="button" data-testid="booking-next" onClick={submit} className="bg-obsidian px-5 py-2.5 text-sm text-white hover:bg-teal">
                 Confirm visit
               </button>
             ) : null}
           </div>
         ) : (
           <div className="border-t border-line px-5 py-4 sm:px-6">
-            <button type="button" onClick={onClose} className="w-full rounded-full border border-line px-5 py-2.5 text-sm font-medium">
+            <button type="button" onClick={onClose} className="w-full border border-line px-5 py-2.5 text-sm">
               Close
             </button>
           </div>
@@ -471,7 +471,7 @@ function SlotGroup({
               type="button"
               aria-pressed={selected}
               onClick={() => onPick(slot.label)}
-              className={`rounded-full border px-3 py-2 text-sm ${selected ? "border-obsidian bg-obsidian text-white" : "border-line"}`}
+              className={`num border px-3 py-2 text-sm ${selected ? "border-obsidian bg-obsidian text-white" : "border-line"}`}
             >
               {slot.label}
             </button>
@@ -482,11 +482,11 @@ function SlotGroup({
   );
 }
 
-function Row({ label, value }: { label: string; value: string }) {
+function Row({ label, value, mono = false }: { label: string; value: string; mono?: boolean }) {
   return (
-    <div className="flex justify-between gap-4">
+    <div className="flex justify-between gap-4 border-b border-line py-2 last:border-b-0">
       <dt className="text-mist">{label}</dt>
-      <dd className="text-right">{value}</dd>
+      <dd className={mono ? "num text-right" : "text-right"}>{value}</dd>
     </div>
   );
 }

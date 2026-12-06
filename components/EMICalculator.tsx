@@ -10,80 +10,98 @@ type EMICalculatorProps = {
 
 export function EMICalculator({ amount, onAmount }: EMICalculatorProps) {
   const [tenure, setTenure] = useState<(typeof emiTenures)[number]>(12);
-  const monthly = monthlyInstallment(amount, tenure);
   const clamped = Math.min(300000, Math.max(10000, amount));
+  const monthly = monthlyInstallment(clamped, tenure);
 
   return (
     <section id="emi" className="scroll-mt-32">
-      <div className="rounded-[1.75rem] border border-line bg-white p-6 sm:p-8">
-        <p className="text-[11px] font-medium tracking-[0.2em] text-gold-deep uppercase">0% No-Cost EMI</p>
-        <h2 className="mt-3 text-3xl font-medium tracking-tight sm:text-4xl">The fee, divided. Interest stays at zero.</h2>
-        <div className="mt-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-          <div>
-            <div className="flex items-end justify-between gap-4">
-              <label htmlFor="emi-cost" className="text-sm text-mist">
-                Treatment cost
-              </label>
-              <p className="text-2xl font-medium tracking-tight">{formatINR(clamped)}</p>
-            </div>
-            <input
-              id="emi-cost"
-              type="range"
-              min={10000}
-              max={300000}
-              step={1000}
-              value={clamped}
-              onChange={(event) => onAmount(Number(event.target.value))}
-              aria-valuemin={10000}
-              aria-valuemax={300000}
-              aria-valuenow={clamped}
-              aria-label="Treatment cost"
-              className="mt-4 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-line accent-teal"
-            />
-            <div className="mt-2 flex justify-between text-[11px] text-mist">
-              <span>{formatINR(10000)}</span>
-              <span>{formatINR(300000)}</span>
-            </div>
-            <p className="mt-6 text-sm text-mist">Tenure</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {emiTenures.map((months) => {
-                const selected = months === tenure;
-                return (
-                  <button
-                    key={months}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => setTenure(months)}
-                    className={`rounded-full border px-4 py-2 text-sm ${selected ? "border-obsidian bg-obsidian text-white" : "border-line"}`}
-                  >
-                    {months} Months
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-          <div className="rounded-[1.5rem] bg-alabaster p-6">
-            <p className="text-[11px] tracking-[0.18em] text-gold-deep uppercase">Monthly installment</p>
-            <p data-testid="emi-monthly" className="mt-2 text-4xl font-medium tracking-tight">
-              {formatINR(monthly)}
-              <span className="text-lg text-mist">/month</span>
-            </p>
-            <p className="mt-3 text-sm leading-6 text-mist">
-              {formatINR(clamped)} over {tenure} months. Interest {formatINR(0)}. You pay {formatINR(clamped)} in total.
-            </p>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {emiBanks.map((bank) => (
-                <li key={bank} className="rounded-full border border-line bg-white px-3 py-1 text-xs font-medium">
-                  {bank}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-xs leading-5 text-mist">
-              Illustrative 0% schedule for plans from ₹10,000. The desk confirms the partner bank at the visit. It is not a loan until that bank approves it.
-            </p>
-          </div>
-        </div>
+      <div className="border-b border-line pb-4">
+        <p className="num text-[11px] tracking-[0.18em] text-gold uppercase">0% No-Cost EMI</p>
+        <h2 className="mt-2 font-serif text-4xl leading-[0.98] sm:text-5xl">Interest stays at zero.</h2>
       </div>
+      <div className="mt-6 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+        <div>
+          <div className="flex items-end justify-between gap-4 border-b border-line pb-3">
+            <label htmlFor="emi-cost" className="text-sm text-mist">
+              Treatment cost
+            </label>
+            <p className="num text-2xl font-semibold">{formatINR(clamped)}</p>
+          </div>
+          <input
+            id="emi-cost"
+            type="range"
+            min={10000}
+            max={300000}
+            step={1000}
+            value={clamped}
+            onChange={(event) => onAmount(Number(event.target.value))}
+            aria-valuemin={10000}
+            aria-valuemax={300000}
+            aria-valuenow={clamped}
+            aria-label="Treatment cost"
+            className="mt-5 h-px w-[calc(100%-3rem)] cursor-pointer appearance-none bg-obsidian accent-teal sm:w-full"
+          />
+          <div className="num mt-2 flex w-[calc(100%-3rem)] justify-between text-[11px] text-mist sm:w-full">
+            <span>{formatINR(10000)}</span>
+            <span>{formatINR(300000)}</span>
+          </div>
+          <p className="mt-6 text-sm text-mist">Tenure</p>
+          <div className="mt-3 flex border border-line">
+            {emiTenures.map((months) => {
+              const selected = months === tenure;
+              return (
+                <button
+                  key={months}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setTenure(months)}
+                  className={`num flex-1 border-r border-line px-2 py-2 text-sm last:border-r-0 ${selected ? "bg-obsidian text-white" : "hover:bg-white"}`}
+                >
+                  {months} mo
+                </button>
+              );
+            })}
+          </div>
+          <p className="num mt-4 text-[11px] tracking-wide text-mist uppercase">{emiBanks.join("  ·  ")}</p>
+        </div>
+        <table className="w-full border-collapse text-sm">
+          <caption className="sr-only">Zero-interest schedule for the selected treatment cost</caption>
+          <thead>
+            <tr className="num border-b border-line text-left text-[10px] tracking-[0.16em] text-mist uppercase">
+              <th className="py-2 font-normal">Tenure</th>
+              <th className="py-2 font-normal">Monthly</th>
+              <th className="py-2 font-normal">Interest</th>
+              <th className="py-2 font-normal">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {emiTenures.map((months) => {
+              const installment = monthlyInstallment(clamped, months);
+              const selected = months === tenure;
+              return (
+                <tr key={months} className={selected ? "bg-white" : undefined}>
+                  <th className="border-b border-line py-3 text-left font-normal">{months} months</th>
+                  <td className="num border-b border-line py-3 font-semibold">
+                    {selected ? (
+                      <span data-testid="emi-monthly">
+                        {formatINR(installment)}
+                        <span className="font-medium text-mist">/month</span>
+                      </span>
+                    ) : (
+                      formatINR(installment)
+                    )}
+                  </td>
+                  <td className="num border-b border-line py-3 font-semibold">{formatINR(0)}</td>
+                  <td className="num border-b border-line py-3 font-semibold">{formatINR(clamped)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-4 max-w-2xl text-xs leading-5 text-mist">
+        Illustrative 0% schedule for plans from ₹10,000. The desk confirms the partner bank at the visit. It is not a loan until that bank approves it.
+      </p>
     </section>
   );
 }

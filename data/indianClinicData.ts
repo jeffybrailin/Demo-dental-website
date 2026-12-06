@@ -26,6 +26,8 @@ export type Treatment = {
   unit: string;
   warranty: string;
   summary: string;
+  imageUrl: string;
+  imageAlt: string;
 };
 
 export type Doctor = {
@@ -182,6 +184,8 @@ export const treatments: Treatment[] = [
     unit: "",
     warranty: "No treatment is booked unless you ask",
     summary: "Photographs, a specialist opinion, and a written INR plan. A CBCT is taken only when it changes the plan, and it is quoted before it is taken.",
+    imageUrl: unsplash("photo-1666214280557-f1b5022eb634", 640, 480),
+    imageAlt: "Dentist and patient reviewing a colour 3D jaw scan",
   },
   {
     id: "single-implant",
@@ -192,6 +196,8 @@ export const treatments: Treatment[] = [
     unit: "tooth",
     warranty: "Lifetime warranty on the implant fixture",
     summary: "A titanium fixture and a ceramic crown, planned on a low-dose CBCT. The lifetime warranty covers the fixture placed at Aurelia.",
+    imageUrl: unsplash("photo-1593022356769-11f762e25ed9", 640, 480),
+    imageAlt: "Cross-section model of a dental implant and ceramic crown",
   },
   {
     id: "basal-full-mouth",
@@ -202,6 +208,8 @@ export const treatments: Treatment[] = [
     unit: "jaw",
     warranty: "Lifetime warranty on the implant fixtures",
     summary: "Fixed teeth on basal implants for a jaw that has lost height. The provisional bridge is fitted within 72 hours of surgery.",
+    imageUrl: unsplash("photo-1600170311833-c2cf5280ce49", 640, 480),
+    imageAlt: "Gloved hand reviewing a full-arch CBCT and 3D tooth model",
   },
   {
     id: "all-on-4",
@@ -212,6 +220,8 @@ export const treatments: Treatment[] = [
     unit: "arch",
     warranty: "Lifetime warranty on the implant fixtures",
     summary: "Four to six fixtures and a fixed provisional the same day, when the CBCT shows enough bone for immediate loading.",
+    imageUrl: unsplash("photo-1629909613654-28e377c37b09", 640, 480),
+    imageAlt: "Daylit dental operatory set for same-day implant surgery",
   },
   {
     id: "clear-aligners",
@@ -222,6 +232,8 @@ export const treatments: Treatment[] = [
     unit: "both arches",
     warranty: "Retainers for the first year included",
     summary: "A digital plan you approve before the first tray. Mild to moderate crowding is typically finished in about six months.",
+    imageUrl: unsplash("photo-1609840114035-3c981b782dfe", 640, 480),
+    imageAlt: "Clear aligner being seated on the upper teeth",
   },
   {
     id: "ceramic-braces",
@@ -232,6 +244,8 @@ export const treatments: Treatment[] = [
     unit: "both arches",
     warranty: "Breakage reviewed at no fee during active treatment",
     summary: "Tooth-coloured brackets for bites that need the control of fixed braces. Reviews are every four to six weeks.",
+    imageUrl: unsplash("photo-1525134479668-1bee5c7c6845", 640, 480),
+    imageAlt: "Naturally lit smile with the even tooth line ceramic braces are planned toward",
   },
   {
     id: "metal-braces",
@@ -242,6 +256,8 @@ export const treatments: Treatment[] = [
     unit: "both arches",
     warranty: "Breakage reviewed at no fee during active treatment",
     summary: "The most precise option for growing bites and larger movements. The fee covers the appliance and scheduled reviews.",
+    imageUrl: unsplash("photo-1595152772835-219674b2a8a6", 640, 480),
+    imageAlt: "Young smile in even light, the kind of bite metal braces are planned for",
   },
   {
     id: "veneers",
@@ -252,6 +268,8 @@ export const treatments: Treatment[] = [
     unit: "tooth",
     warranty: "10-year warranty against fracture",
     summary: "A trial smile is worn before any enamel is prepared. The shade is signed off in the chair, not after the porcelain is cemented.",
+    imageUrl: unsplash("photo-1542596594-649edbc13630", 640, 480),
+    imageAlt: "Daylight laugh showing the teeth a veneer shade is matched to",
   },
   {
     id: "smile-design",
@@ -262,6 +280,8 @@ export const treatments: Treatment[] = [
     unit: "",
     warranty: "Fee is adjusted against veneers booked within 60 days",
     summary: "Photographs and a printed trial. You see the proposed length and shape before a bur touches a tooth.",
+    imageUrl: unsplash("photo-1606811841689-23dfddce3e95", 640, 480),
+    imageAlt: "Dentist indicating a digital smile on screen beside shade tabs",
   },
   {
     id: "laser-gum",
@@ -272,6 +292,8 @@ export const treatments: Treatment[] = [
     unit: "arch",
     warranty: "Review at 7 days included",
     summary: "A Waterlase reshapes the gumline with less bleeding than a scalpel. Most people return to work the same day.",
+    imageUrl: unsplash("photo-1629909615184-74f495363b67", 640, 480),
+    imageAlt: "Bright treatment room prepared for a soft-tissue visit",
   },
   {
     id: "rct",
@@ -282,6 +304,8 @@ export const treatments: Treatment[] = [
     unit: "tooth",
     warranty: "5-year retreatment cover when a crown is placed within 30 days",
     summary: "Numb, isolated, and finished in one sitting for most molars. A crown is quoted separately before you leave.",
+    imageUrl: unsplash("photo-1588776814546-1ffcf47267a5", 640, 480),
+    imageAlt: "Clinician reading dental films on a lightbox",
   },
   {
     id: "re-rct",
@@ -292,6 +316,8 @@ export const treatments: Treatment[] = [
     unit: "tooth",
     warranty: "5-year retreatment cover when a crown is placed within 30 days",
     summary: "For a tooth already treated elsewhere that still hurts. The old filling is removed under magnification.",
+    imageUrl: unsplash("photo-1582719471384-894fbb16e074", 640, 480),
+    imageAlt: "Clinician working at a microscope in window light",
   },
   {
     id: "wisdom",
@@ -302,6 +328,8 @@ export const treatments: Treatment[] = [
     unit: "tooth",
     warranty: "Review the next day included",
     summary: "Impacted third molars removed under local anaesthetic. Sedation can be added when you book.",
+    imageUrl: unsplash("photo-1551601651-2a8555f1a136", 640, 480),
+    imageAlt: "Two surgeons operating in daylight from a window",
   },
   {
     id: "kids-pulp",
@@ -312,6 +340,8 @@ export const treatments: Treatment[] = [
     unit: "tooth",
     warranty: "Space review at 6 months included",
     summary: "A milk tooth is saved when it can hold the space for the permanent tooth. Parents stay in the room.",
+    imageUrl: unsplash("photo-1598256989800-fe5f95da9787", 640, 480),
+    imageAlt: "Sunlit dental chair in a paediatric treatment room",
   },
   {
     id: "jaw-surgery",
@@ -322,6 +352,8 @@ export const treatments: Treatment[] = [
     unit: "",
     warranty: "Surgeon review for 30 days included",
     summary: "CBCT-planned cyst removal, fracture wiring, or a biopsy. The starting fee is the surgical visit, not a hospital stay.",
+    imageUrl: unsplash("photo-1516549655169-df83a0774514", 640, 480),
+    imageAlt: "Operating theatre prepared for jaw surgery",
   },
 ];
 
@@ -419,7 +451,7 @@ export const smileCases: SmileCase[] = [
     doctor: "Dr. Arjun Reddy",
     city: "Hyderabad",
     note: "Lower jaw, four basal fixtures. The warm side is the recorded baseline. The clear side is the provisional bridge fitted 72 hours after surgery.",
-    image: unsplash("photo-1534528741775-53994a69daeb", 1200, 1500),
+    image: unsplash("photo-1494790108377-be9c29b29330", 960, 720),
     alt: "Illustrative portrait for a full-mouth basal implant shade comparison",
   },
   {
@@ -428,7 +460,7 @@ export const smileCases: SmileCase[] = [
     doctor: "Dr. Ananya Iyer",
     city: "Bengaluru",
     note: "Lower-incisor crowding finished in six months of trays. Retainers for the first year are inside the comprehensive fee.",
-    image: unsplash("photo-1500648767791-00dcc994a43e", 1200, 1500),
+    image: unsplash("photo-1508214751196-bcfd4ca60f91", 960, 720),
     alt: "Illustrative portrait for a clear aligner comparison",
   },
   {
@@ -437,7 +469,7 @@ export const smileCases: SmileCase[] = [
     doctor: "Dr. Meera Krishnan",
     city: "Chennai",
     note: "Eight porcelain units. The shade was approved on a trial smile in Anna Nagar before any enamel was prepared.",
-    image: unsplash("photo-1524504388940-b1c1722653e1", 1200, 1500),
+    image: unsplash("photo-1548142813-c348350df52b", 960, 720),
     alt: "Illustrative portrait for a porcelain veneer comparison",
   },
 ];

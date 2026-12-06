@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-  --color-alabaster: #faf9f6;
-  --color-obsidian: #0b192c;
-  --color-gold: #c5a059;
-  --color-gold-deep: #8a6a32;
-  --color-teal: #0d9488;
-  --color-teal-deep: #0f766e;
-  --color-line: #e2e8f0;
-  --color-mist: #64748b;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display), "Iowan Old Style", Palatino, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --color-alabaster: #f7f6f2;
+  --color-obsidian: #111315;
+  --color-gold: #9a6b2f;
+  --color-gold-deep: #9a6b2f;
+  --color-teal: #0f6e6e;
+  --color-teal-deep: #0c5555;
+  --color-line: rgba(17, 19, 21, 0.15);
+  --color-mist: #5e5a54;
 }
 
 html {
@@ -19,11 +21,33 @@ html {
 body {
   background: var(--color-alabaster);
   color: var(--color-obsidian);
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+.font-serif {
+  font-weight: 600;
+}
+
+button.bg-obsidian,
+a.bg-obsidian {
+  font-weight: 600;
 }
 
 ::selection {
-  background: #e7d7b4;
+  background: #ead9c0;
   color: var(--color-obsidian);
+}
+
+.num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.num.font-semibold {
+  font-weight: 600;
 }
 
 .scroll-thin {

@@ -66,7 +66,7 @@ export function SmileSlider({ image, alt, title, doctor, city, note }: SmileSlid
   }
 
   return (
-    <figure className="min-w-0">
+    <figure className="mx-auto flex w-full min-w-0 max-w-md flex-col">
       <div
         ref={frame}
         data-testid="smile-slider"
@@ -77,7 +77,7 @@ export function SmileSlider({ image, alt, title, doctor, city, note }: SmileSlid
         aria-valuemax={100}
         aria-valuenow={Math.round(position)}
         aria-valuetext={`${Math.round(100 - position)} percent after`}
-        className="relative aspect-[4/5] cursor-ew-resize touch-none overflow-hidden rounded-[1.75rem] border border-line bg-obsidian select-none"
+        className="relative h-52 w-full cursor-ew-resize touch-none overflow-hidden border border-line bg-obsidian select-none sm:h-60"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={() => {
@@ -92,35 +92,35 @@ export function SmileSlider({ image, alt, title, doctor, city, note }: SmileSlid
           <div className="absolute inset-0 grid place-items-center px-6 text-center text-sm text-white/80">Portrait unavailable</div>
         ) : (
           <>
-            <Image src={image} alt={alt} fill sizes="(min-width: 1024px) 360px, 80vw" className="pointer-events-none object-cover" onError={() => setFailed(true)} />
+            <Image src={image} alt={alt} fill sizes="(min-width: 1280px) 360px, (min-width: 640px) 45vw, 90vw" className="pointer-events-none object-cover object-[center_30%]" onError={() => setFailed(true)} />
             <div
               className="absolute inset-0 [filter:sepia(0.45)_saturate(0.35)_contrast(0.92)_brightness(0.88)]"
               style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
             >
-              <Image src={image} alt="" fill sizes="(min-width: 1024px) 360px, 80vw" className="pointer-events-none object-cover" />
+              <Image src={image} alt="" fill sizes="(min-width: 1280px) 360px, (min-width: 640px) 45vw, 90vw" className="pointer-events-none object-cover object-[center_30%]" />
             </div>
           </>
         )}
-        <span className="pointer-events-none absolute top-4 left-4 rounded-full bg-obsidian/80 px-3 py-1 text-[11px] tracking-[0.16em] text-white uppercase">
+        <span className="num pointer-events-none absolute top-3 left-3 bg-obsidian/85 px-2 py-1 text-[10px] tracking-[0.16em] text-white uppercase">
           Before
         </span>
-        <span className="pointer-events-none absolute top-4 right-4 rounded-full bg-white/90 px-3 py-1 text-[11px] tracking-[0.16em] text-obsidian uppercase">
+        <span className="num pointer-events-none absolute top-3 right-3 bg-white/95 px-2 py-1 text-[10px] tracking-[0.16em] text-obsidian uppercase">
           After
         </span>
         <div className="pointer-events-none absolute inset-y-0 w-px bg-white" style={{ left: `${position}%` }} />
         <div
-          className="pointer-events-none absolute top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/80 bg-white text-obsidian shadow-lg"
+          className="pointer-events-none absolute top-1/2 grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center border border-white bg-white text-obsidian"
           style={{ left: `${position}%` }}
         >
           <ChevronsLeftRight className="h-5 w-5" aria-hidden />
         </div>
       </div>
-      <figcaption className="px-1 pt-4">
-        <p className="text-base font-medium tracking-tight">{title}</p>
-        <p className="mt-1 text-sm text-teal-deep">
+      <figcaption className="border border-t-0 border-line px-4 py-4">
+        <p className="font-serif text-2xl leading-[1.05]">{title}</p>
+        <p className="mt-2 text-sm text-teal-deep">
           {doctor} · {city}
         </p>
-        <p className="mt-2 text-sm leading-6 text-mist">{note}</p>
+        <p className="mt-3 text-sm leading-6 text-mist">{note}</p>
       </figcaption>
     </figure>
   );
