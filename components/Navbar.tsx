@@ -30,7 +30,7 @@ export function Navbar({ branchId, onBranch, appointmentCount, onBook, onAppoint
         >
           Skip to content
         </a>
-        <div className="mx-auto flex h-9 w-full max-w-[1280px] items-center gap-4 px-5 text-[11px] sm:px-8">
+        <div className="mx-auto flex h-12 w-full max-w-[1280px] items-center gap-4 px-5 text-[12px] sm:px-8">
           <p className="num min-w-0 truncate tracking-wide text-mist" title={clinic.accreditation}>
             {clinic.accreditation}
           </p>
@@ -39,7 +39,7 @@ export function Navbar({ branchId, onBranch, appointmentCount, onBook, onAppoint
             <select
               value={branchId}
               onChange={(event) => onBranch(event.target.value)}
-              className="max-w-[11rem] bg-transparent text-[11px] text-obsidian outline-none sm:max-w-none"
+              className="max-w-[11rem] bg-transparent text-[12px] text-obsidian outline-none sm:max-w-none"
               aria-label="Choose a branch"
             >
               {branches.map((branch) => (
@@ -49,12 +49,12 @@ export function Navbar({ branchId, onBranch, appointmentCount, onBook, onAppoint
               ))}
             </select>
           </label>
-          <a href={`tel:${clinic.helplineTel}`} className="num shrink-0 whitespace-nowrap text-obsidian">
+          <a href={`tel:${clinic.helplineTel}`} className="num shrink-0 text-base font-semibold whitespace-nowrap text-obsidian sm:text-lg">
             24/7 {clinic.helpline}
           </a>
         </div>
-        <div className="mx-auto flex h-14 w-full max-w-[1280px] items-center gap-5 border-t border-line px-5 sm:px-8">
-          <a href="#top" className="shrink-0 font-serif text-[1.35rem] leading-none tracking-tight">
+        <div className="mx-auto flex h-[4.25rem] w-full max-w-[1280px] items-center gap-5 border-t border-line px-5 sm:px-8">
+          <a href="#top" className="shrink-0 font-serif text-[2rem] leading-none tracking-tight sm:text-[2.15rem]">
             Aurelia
           </a>
           <nav className="hidden min-w-0 items-center gap-x-4 xl:flex" aria-label="Primary">
@@ -79,9 +79,9 @@ export function Navbar({ branchId, onBranch, appointmentCount, onBook, onAppoint
               type="button"
               data-testid="book-scan"
               onClick={book}
-              className="hidden bg-obsidian px-3 py-1.5 text-[12px] whitespace-nowrap text-white hover:bg-teal md:inline-flex"
+              className="hidden bg-obsidian px-3.5 py-2 text-sm whitespace-nowrap text-white hover:bg-teal md:inline-flex"
             >
-              Book Free 3D Scan
+              Book an appointment
             </button>
             <button
               type="button"
@@ -98,7 +98,7 @@ export function Navbar({ branchId, onBranch, appointmentCount, onBook, onAppoint
       {open ? (
         <div
           className="fixed inset-x-0 z-40 border-b border-line bg-alabaster px-5 py-3 xl:hidden"
-          style={{ top: barRef.current?.offsetHeight ?? 92 }}
+          style={{ top: barRef.current?.offsetHeight ?? 120 }}
         >
           <nav className="flex flex-col" aria-label="Mobile">
             {navLinks.map((link) => (
@@ -108,7 +108,7 @@ export function Navbar({ branchId, onBranch, appointmentCount, onBook, onAppoint
             ))}
           </nav>
           <button type="button" onClick={book} className="mt-3 w-full bg-obsidian px-4 py-3 text-sm text-white">
-            Book Free 3D Scan & Consult
+            Book an appointment
           </button>
         </div>
       ) : null}
