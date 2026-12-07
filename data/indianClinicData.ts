@@ -151,8 +151,6 @@ export const navLinks = [
   { href: "#sterilization", label: "Sterilization & Tech" },
 ];
 
-export const insurers = ["Star Health", "HDFC Ergo", "Medi Assist", "ICICI Lombard"];
-
 export const emiBanks = ["HDFC", "ICICI", "SBI", "Bajaj Finserv"];
 
 export const emiTenures = [3, 6, 9, 12] as const;
@@ -473,7 +471,7 @@ export const smileCases: SmileCase[] = [
 ];
 
 export const sterilizationSteps: SterileStep[] = [
-  { id: "sort", title: "Segregation", body: "Used instruments are sorted in the operatory, not at the wash basin. Sharps go into a locked bin before anything is carried out." },
+  { id: "sort", title: "Segregation", body: "" },
   { id: "ultrasonic", title: "Ultrasonic Cleaning", body: "A heated ultrasonic bath removes cement and blood from hinges that a brush cannot reach. This is the step families usually never see." },
   { id: "rinse", title: "Rinse & Dry", body: "Instruments are rinsed with purified water and dried. Moisture left inside a pouch is the usual reason a sterile pack fails." },
   { id: "pouch", title: "Pouch Sealing", body: "Each set is sealed with an internal chemical indicator. A pouch is opened in front of you, not before you sit down." },

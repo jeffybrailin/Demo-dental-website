@@ -50,14 +50,9 @@ export function TreatmentSection({ onBook, onEstimate }: TreatmentSectionProps) 
 
   return (
     <section id="treatments" className="scroll-mt-48">
-      <div className="flex flex-col gap-4 border-b border-line pb-4 md:flex-row md:items-end md:justify-between">
-        <div className="min-w-0">
-          <p className="num text-[11px] font-medium tracking-[0.18em] text-gold uppercase">For you and your family</p>
-          <h2 className="mt-2 font-serif text-3xl leading-[0.98] sm:text-4xl lg:text-5xl">Know Your Treatment</h2>
-        </div>
-        <p className="max-w-sm text-sm font-normal leading-6 text-mist">
-          Every starting fee is written in INR before you sit down, so you and your family can decide calmly. A crown, a scan, or a second jaw is quoted before it is booked.
-        </p>
+      <div className="border-b border-line pb-4">
+        <p className="num text-[11px] font-medium tracking-[0.18em] text-gold uppercase">For you and your family</p>
+        <h2 className="mt-2 font-serif text-3xl leading-[0.98] sm:text-4xl lg:text-5xl">Know Your Treatment</h2>
       </div>
       <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[188px_minmax(0,1fr)] lg:items-start">
         <div role="tablist" aria-label="Specialties" className="flex w-full min-w-0 gap-3 overflow-x-auto pb-1 lg:sticky lg:top-32 lg:flex-col lg:gap-0 lg:overflow-visible lg:pb-0">

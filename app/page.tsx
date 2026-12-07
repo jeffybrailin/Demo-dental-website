@@ -6,7 +6,6 @@ import {
   ChevronDown,
   MessageCircle,
   Phone,
-  ShieldCheck,
 } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
@@ -24,7 +23,6 @@ import {
   getBranch,
   getDoctor,
   getNextSlotLabel,
-  insurers,
   liveSlots,
   readAppointments,
   reviews,
@@ -196,14 +194,9 @@ export default function HomePage() {
 
         <section id="smile-gallery" className="scroll-mt-48 py-16 lg:py-20">
           <div className={shell}>
-            <div className="flex flex-col gap-4 border-b border-line pb-4 lg:flex-row lg:items-end lg:justify-between">
-              <div className="min-w-0">
-                <Eyebrow>Smile Gallery</Eyebrow>
-                <h2 className="mt-2 max-w-xl font-serif text-3xl leading-[0.98] sm:text-4xl lg:text-5xl">Drag the line across a case.</h2>
-              </div>
-              <p className="max-w-sm text-sm leading-6 text-mist">
-                The warm side is the recorded baseline. The clear side is the shade the specialist approved. Illustrative studies, city underneath.
-              </p>
+            <div className="border-b border-line pb-4">
+              <Eyebrow>Smile Gallery</Eyebrow>
+              <h2 className="mt-2 max-w-xl font-serif text-3xl leading-[0.98] sm:text-4xl lg:text-5xl">Drag the line across a case.</h2>
             </div>
             <div className="mt-8 grid grid-cols-1 items-start gap-8 md:grid-cols-2 lg:grid-cols-3">
               {smileCases.map((item) => (
@@ -236,7 +229,7 @@ export default function HomePage() {
                   );
                 })}
               </ol>
-              {activeStep ? <p className="mt-5 max-w-md text-sm leading-7 text-mist">{activeStep.body}</p> : null}
+              {activeStep?.body ? <p className="mt-5 max-w-md text-sm leading-7 text-mist">{activeStep.body}</p> : null}
             </div>
             <div className="border-t border-line">
               {techTiles.map((tile) => (
@@ -292,18 +285,6 @@ export default function HomePage() {
                   </figcaption>
                 </figure>
               ))}
-            </div>
-            <div className="mt-10 grid grid-cols-1 gap-4 border-t border-line pt-6 md:grid-cols-[180px_minmax(0,1fr)]">
-              <p className="num flex items-center gap-2 text-[11px] tracking-[0.16em] text-gold uppercase">
-                <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
-                Insurance
-              </p>
-              <div>
-                <p className="text-sm">{insurers.join("  ·  ")}</p>
-                <p className="mt-2 max-w-3xl text-sm leading-6 text-mist">
-                  Planned care is sent for pre-authorisation when the policy allows cashless treatment. Cover varies by plan. The approved amount and your portion are written down before a procedure is scheduled.
-                </p>
-              </div>
             </div>
           </div>
         </section>
