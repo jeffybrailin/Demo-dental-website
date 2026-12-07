@@ -106,7 +106,6 @@ export const clinic = {
   email: "care@aureliadental.in",
   hours: "All seven days, 9:00 AM – 9:00 PM",
   emergency: "The helpline is answered 24/7 for swelling, bleeding, trauma, and a knocked-out tooth.",
-  accreditation: "NABH Accredited • ISO 9001:2015 Certified • 100% Class-B Autoclave Sterilization",
 };
 
 export const branches: Branch[] = [
@@ -150,7 +149,6 @@ export const navLinks = [
   { href: "#smile-gallery", label: "Smile Gallery" },
   { href: "#specialists", label: "MDS Specialists" },
   { href: "#sterilization", label: "Sterilization & Tech" },
-  { href: "#nri", label: "NRI Care" },
 ];
 
 export const insurers = ["Star Health", "HDFC Ergo", "Medi Assist", "ICICI Lombard"];

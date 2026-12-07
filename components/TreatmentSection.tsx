@@ -49,18 +49,18 @@ export function TreatmentSection({ onBook, onEstimate }: TreatmentSectionProps) 
   }
 
   return (
-    <section id="treatments" className="scroll-mt-32">
-      <div className="flex items-end justify-between gap-6 border-b border-line pb-4">
-        <div>
-          <p className="num text-[11px] font-medium tracking-[0.18em] text-gold uppercase">Treatments & Fees</p>
-          <h2 className="mt-2 font-serif text-4xl leading-[0.98] sm:text-5xl">Fees, before the chair.</h2>
+    <section id="treatments" className="scroll-mt-48">
+      <div className="flex flex-col gap-4 border-b border-line pb-4 md:flex-row md:items-end md:justify-between">
+        <div className="min-w-0">
+          <p className="num text-[11px] font-medium tracking-[0.18em] text-gold uppercase">For you and your family</p>
+          <h2 className="mt-2 font-serif text-3xl leading-[0.98] sm:text-4xl lg:text-5xl">Know Your Treatment</h2>
         </div>
-        <p className="hidden max-w-xs text-sm font-normal leading-6 text-mist md:block">
-          Starting fees in INR. A crown, a scan, or a second jaw is quoted before it is booked.
+        <p className="max-w-sm text-sm font-normal leading-6 text-mist">
+          Every starting fee is written in INR before you sit down, so you and your family can decide calmly. A crown, a scan, or a second jaw is quoted before it is booked.
         </p>
       </div>
-      <div className="mt-6 grid gap-8 lg:grid-cols-[188px_minmax(0,1fr)] lg:items-start">
-        <div role="tablist" aria-label="Specialties" className="flex gap-4 overflow-x-auto lg:sticky lg:top-28 lg:flex-col lg:gap-0 lg:overflow-visible">
+      <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[188px_minmax(0,1fr)] lg:items-start">
+        <div role="tablist" aria-label="Specialties" className="flex w-full min-w-0 gap-3 overflow-x-auto pb-1 lg:sticky lg:top-32 lg:flex-col lg:gap-0 lg:overflow-visible lg:pb-0">
           {treatmentCategories.map((item) => {
             const selected = item === category;
             return (
@@ -71,7 +71,7 @@ export function TreatmentSection({ onBook, onEstimate }: TreatmentSectionProps) 
                 aria-selected={selected}
                 data-testid={`tab-${item}`}
                 onClick={() => choose(item)}
-                className={`shrink-0 border-b-[3px] px-1 py-2.5 text-left text-sm lg:border-b-0 lg:border-l-[3px] lg:px-3 ${
+                className={`min-h-11 shrink-0 border-b-[3px] px-1 text-left text-sm lg:border-b-0 lg:border-l-[3px] lg:px-3 ${
                   selected ? "border-gold font-semibold text-obsidian" : "border-transparent font-medium text-mist hover:text-obsidian"
                 }`}
               >
@@ -95,7 +95,7 @@ export function TreatmentSection({ onBook, onEstimate }: TreatmentSectionProps) 
             const price = treatment.price === 0 ? "Complimentary" : formatINR(treatment.price);
             return (
               <article key={treatment.id} className="border-b border-line">
-                <div className="grid gap-3 py-3 md:grid-cols-[5rem_minmax(0,1fr)_auto_auto_auto_3.25rem] md:items-center md:gap-x-4">
+                <div className="grid min-w-0 grid-cols-1 gap-3 py-3 md:grid-cols-[5rem_minmax(0,1fr)_auto_auto_auto_3.25rem] md:items-center md:gap-x-4">
                   <div className="flex min-w-0 items-center gap-3 md:contents">
                     <TreatmentThumb src={treatment.imageUrl} alt={treatment.imageAlt} />
                     <div className="min-w-0">
@@ -113,7 +113,7 @@ export function TreatmentSection({ onBook, onEstimate }: TreatmentSectionProps) 
                       type="button"
                       data-testid={`book-${treatment.id}`}
                       onClick={() => onBook(treatment.id)}
-                      className="bg-obsidian px-3 py-2 text-[13px] font-semibold text-white hover:bg-teal"
+                      className="inline-flex min-h-11 w-full items-center justify-center bg-obsidian px-3 text-[13px] font-semibold text-white hover:bg-teal md:w-auto"
                     >
                       Book This Treatment
                     </button>
@@ -121,7 +121,7 @@ export function TreatmentSection({ onBook, onEstimate }: TreatmentSectionProps) 
                       type="button"
                       aria-expanded={open}
                       onClick={() => setOpenId(open ? null : treatment.id)}
-                      className="text-[12px] font-medium text-teal-deep underline decoration-gold underline-offset-4"
+                      className="inline-flex min-h-11 items-center text-[12px] font-medium text-teal-deep underline decoration-gold underline-offset-4"
                     >
                       {open ? "Hide details" : "Details"}
                     </button>

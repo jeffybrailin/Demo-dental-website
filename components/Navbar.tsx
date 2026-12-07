@@ -30,16 +30,13 @@ export function Navbar({ branchId, onBranch, appointmentCount, onBook, onAppoint
         >
           Skip to content
         </a>
-        <div className="mx-auto flex h-12 w-full max-w-[1280px] items-center gap-4 px-5 text-[12px] sm:px-8">
-          <p className="num min-w-0 truncate tracking-wide text-mist" title={clinic.accreditation}>
-            {clinic.accreditation}
-          </p>
-          <label className="ml-auto shrink-0">
+        <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-1 px-4 py-2 text-[12px] min-[480px]:h-12 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-end min-[480px]:gap-4 min-[480px]:py-0 sm:px-6 lg:px-10">
+          <label className="min-w-0">
             <span className="sr-only">Branch</span>
             <select
               value={branchId}
               onChange={(event) => onBranch(event.target.value)}
-              className="max-w-[11rem] bg-transparent text-[12px] text-obsidian outline-none sm:max-w-none"
+              className="min-h-11 w-full max-w-full bg-transparent text-[12px] text-obsidian outline-none min-[480px]:w-auto min-[480px]:max-w-[11rem] sm:max-w-none"
               aria-label="Choose a branch"
             >
               {branches.map((branch) => (
@@ -49,11 +46,11 @@ export function Navbar({ branchId, onBranch, appointmentCount, onBook, onAppoint
               ))}
             </select>
           </label>
-          <a href={`tel:${clinic.helplineTel}`} className="num shrink-0 text-base font-semibold whitespace-nowrap text-obsidian sm:text-lg">
+          <a href={`tel:${clinic.helplineTel}`} className="num inline-flex min-h-11 shrink-0 items-center text-base font-semibold whitespace-nowrap text-obsidian sm:text-lg">
             24/7 {clinic.helpline}
           </a>
         </div>
-        <div className="mx-auto flex h-[4.25rem] w-full max-w-[1280px] items-center gap-5 border-t border-line px-5 sm:px-8">
+        <div className="mx-auto flex h-[4.25rem] w-full max-w-[1280px] items-center gap-3 border-t border-line px-4 sm:gap-5 sm:px-6 lg:px-10">
           <a href="#top" className="shrink-0 font-serif text-[2rem] leading-none tracking-tight sm:text-[2.15rem]">
             Aurelia
           </a>
@@ -69,7 +66,7 @@ export function Navbar({ branchId, onBranch, appointmentCount, onBook, onAppoint
               type="button"
               data-testid="appointment-count"
               onClick={onAppointments}
-              className="inline-flex items-center gap-2 border border-line px-2.5 py-1.5 text-[12px] font-medium whitespace-nowrap hover:border-obsidian"
+              className="inline-flex min-h-11 items-center gap-2 border border-line px-3 text-[12px] font-medium whitespace-nowrap hover:border-obsidian"
               aria-label={`${appointmentCount} appointments saved on this device`}
             >
               <span className="hidden sm:inline">Appointments</span>
@@ -79,13 +76,13 @@ export function Navbar({ branchId, onBranch, appointmentCount, onBook, onAppoint
               type="button"
               data-testid="book-scan"
               onClick={book}
-              className="hidden bg-obsidian px-3.5 py-2 text-sm whitespace-nowrap text-white hover:bg-teal md:inline-flex"
+              className="hidden min-h-11 items-center bg-obsidian px-3.5 text-sm whitespace-nowrap text-white hover:bg-teal md:inline-flex"
             >
               Book an appointment
             </button>
             <button
               type="button"
-              className="inline-flex h-9 w-9 items-center justify-center border border-line xl:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center border border-line xl:hidden"
               aria-expanded={open}
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => setOpen((value) => !value)}
@@ -97,17 +94,17 @@ export function Navbar({ branchId, onBranch, appointmentCount, onBook, onAppoint
       </header>
       {open ? (
         <div
-          className="fixed inset-x-0 z-40 border-b border-line bg-alabaster px-5 py-3 xl:hidden"
-          style={{ top: barRef.current?.offsetHeight ?? 120 }}
+          className="fixed inset-x-0 z-40 max-h-[calc(100dvh-8rem)] overflow-y-auto border-b border-line bg-alabaster px-4 py-3 sm:px-6 lg:px-10 xl:hidden"
+          style={{ top: barRef.current?.offsetHeight ?? 200 }}
         >
           <nav className="flex flex-col" aria-label="Mobile">
             {navLinks.map((link) => (
-              <a key={link.href} href={link.href} className="border-b border-line py-3 text-sm font-medium" onClick={() => setOpen(false)}>
+              <a key={link.href} href={link.href} className="flex min-h-11 items-center border-b border-line text-sm font-medium" onClick={() => setOpen(false)}>
                 {link.label}
               </a>
             ))}
           </nav>
-          <button type="button" onClick={book} className="mt-3 w-full bg-obsidian px-4 py-3 text-sm text-white">
+          <button type="button" onClick={book} className="mt-3 min-h-11 w-full bg-obsidian px-4 text-sm text-white">
             Book an appointment
           </button>
         </div>

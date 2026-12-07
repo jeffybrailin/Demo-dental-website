@@ -6,7 +6,6 @@ import {
   ChevronDown,
   MessageCircle,
   Phone,
-  Plane,
   ShieldCheck,
 } from "lucide-react";
 import Image from "next/image";
@@ -40,9 +39,9 @@ import {
   type TreatmentCategory,
 } from "@/data/indianClinicData";
 
-const shell = "mx-auto w-full max-w-[1280px] px-5 sm:px-8";
-const inkButton = "inline-flex items-center justify-center gap-2 bg-obsidian px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal";
-const lineButton = "inline-flex items-center justify-center gap-2 border border-line bg-transparent px-4 py-2.5 text-sm font-medium hover:border-obsidian";
+const shell = "mx-auto w-full min-w-0 max-w-[1280px] px-4 sm:px-6 lg:px-10";
+const inkButton = "inline-flex min-h-11 items-center justify-center gap-2 bg-obsidian px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal";
+const lineButton = "inline-flex min-h-11 items-center justify-center gap-2 border border-line bg-transparent px-4 py-2.5 text-sm font-medium hover:border-obsidian";
 
 function Eyebrow({ children }: { children: ReactNode }) {
   return <p className="num text-[11px] tracking-[0.18em] text-gold uppercase">{children}</p>;
@@ -105,12 +104,11 @@ export default function HomePage() {
   }
 
   const consultLink = whatsappHref("Hello Aurelia Dental, I would like to book a consultation.");
-  const nriLink = whatsappHref("Hello Aurelia Dental, I am travelling to India and would like a treatment plan. I can share my X-rays on this chat.");
   const visibleReviews = (reviewFilter === "All" ? reviews : reviews.filter((review) => review.category === reviewFilter)).slice(0, 3);
   const activeStep = sterilizationSteps.find((step) => step.id === sterileId) ?? sterilizationSteps[0];
 
   return (
-    <div id="top">
+    <div id="top" className="min-w-0 overflow-x-clip">
       <Navbar
         branchId={branchId}
         onBranch={setBranchId}
@@ -120,11 +118,11 @@ export default function HomePage() {
       />
       <main id="main">
         <section className="border-b border-line">
-          <div className={`${shell} grid lg:grid-cols-2 lg:items-stretch`}>
+          <div className={`${shell} grid grid-cols-1 lg:grid-cols-2 lg:items-stretch`}>
             <div className="flex flex-col justify-between py-10 lg:py-14 lg:pr-12">
               <div>
                 <Eyebrow>{branch ? `${branch.city} · ${branch.name.replace(`${branch.city} - `, "")}` : "Four institutes"}</Eyebrow>
-                <h1 className="mt-5 font-serif text-[clamp(3.1rem,5.4vw,4.75rem)] leading-[0.98] tracking-tight">
+                <h1 className="mt-5 font-serif text-[clamp(2.6rem,8vw,4.75rem)] leading-[0.98] tracking-tight">
                   <span className="block">Precision dentistry.</span>
                   <span className="block italic">Painless care.</span>
                 </h1>
@@ -180,7 +178,7 @@ export default function HomePage() {
                       key={`${slot.iso}-${slot.label}`}
                       type="button"
                       onClick={() => openBooking({ branchId, treatmentId: "free-scan", date: slot.iso, time: slot.label })}
-                      className="num border-r border-b border-line px-2 py-3 text-sm last:border-r-0 hover:bg-white sm:border-b-0"
+                      className="num min-h-11 border-r border-b border-line px-2 py-3 text-sm last:border-r-0 hover:bg-white sm:border-b-0"
                     >
                       {slot.label}
                     </button>
@@ -196,18 +194,18 @@ export default function HomePage() {
           <EMICalculator amount={emiAmount} onAmount={setEmiAmount} />
         </div>
 
-        <section id="smile-gallery" className="scroll-mt-32 py-16 lg:py-20">
+        <section id="smile-gallery" className="scroll-mt-48 py-16 lg:py-20">
           <div className={shell}>
             <div className="flex flex-col gap-4 border-b border-line pb-4 lg:flex-row lg:items-end lg:justify-between">
-              <div>
+              <div className="min-w-0">
                 <Eyebrow>Smile Gallery</Eyebrow>
-                <h2 className="mt-2 max-w-xl font-serif text-4xl leading-[0.98] sm:text-5xl">Drag the line across a case.</h2>
+                <h2 className="mt-2 max-w-xl font-serif text-3xl leading-[0.98] sm:text-4xl lg:text-5xl">Drag the line across a case.</h2>
               </div>
               <p className="max-w-sm text-sm leading-6 text-mist">
                 The warm side is the recorded baseline. The clear side is the shade the specialist approved. Illustrative studies, city underneath.
               </p>
             </div>
-            <div className="mt-8 grid items-start gap-8 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-8 grid grid-cols-1 items-start gap-8 md:grid-cols-2 lg:grid-cols-3">
               {smileCases.map((item) => (
                 <SmileSlider key={item.id} image={item.image} alt={item.alt} title={item.title} doctor={item.doctor} city={item.city} note={item.note} />
               ))}
@@ -215,10 +213,10 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="sterilization" className={`${shell} scroll-mt-32 pb-8`}>
+        <section id="sterilization" className={`${shell} scroll-mt-48 pb-8`}>
           <Eyebrow>Sterilization & Tech</Eyebrow>
-          <h2 className="mt-2 max-w-xl font-serif text-4xl leading-[0.98] sm:text-5xl">The pouch opens in front of you.</h2>
-          <div className="mt-8 grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+          <h2 className="mt-2 max-w-xl font-serif text-3xl leading-[0.98] sm:text-4xl lg:text-5xl">The pouch opens in front of you.</h2>
+          <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr]">
             <div>
               <ol className="border-t border-line">
                 {sterilizationSteps.map((step, index) => {
@@ -229,7 +227,7 @@ export default function HomePage() {
                         type="button"
                         aria-pressed={selected}
                         onClick={() => setSterileId(step.id)}
-                        className="flex w-full items-baseline gap-4 py-3 text-left"
+                        className="flex min-h-11 w-full items-center gap-4 text-left"
                       >
                         <span className="num w-6 text-sm text-gold">{String(index + 1).padStart(2, "0")}</span>
                         <span className={selected ? "text-obsidian" : "text-mist"}>{step.title}</span>
@@ -248,45 +246,18 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="nri" className={`${shell} scroll-mt-32 py-16`}>
-          <div className="grid gap-10 border border-line lg:grid-cols-2">
-            <div className="p-6 sm:p-10">
-              <p className="num inline-flex items-center gap-2 text-[11px] tracking-[0.18em] text-gold uppercase">
-                <Plane className="h-3.5 w-3.5" aria-hidden />
-                NRI & international care
-              </p>
-              <h2 className="mt-3 max-w-md font-serif text-4xl leading-[0.98] sm:text-5xl">Five days, then the flight home.</h2>
-              <p className="mt-4 max-w-md text-sm leading-7 text-mist">
-                Immediate-load implants are usually 60–75% below typical US, UK, and UAE fees for the same systems. Share X-rays on WhatsApp before you fly. Surgery and a fixed provisional are planned across about five days, with airport pickup in Chennai, Bengaluru, and Hyderabad.
-              </p>
-              <a href={nriLink} target="_blank" rel="noreferrer" className={`${inkButton} mt-8`}>
-                <MessageCircle className="h-4 w-4" aria-hidden />
-                Send X-rays on WhatsApp
-              </a>
-            </div>
-            <ol className="border-t border-line lg:border-t-0 lg:border-l">
-              {["60–75% savings vs US / UK / UAE", "5-day express implant completion", "Complimentary airport pickup", "Treatment plan confirmed before you fly"].map((item, index) => (
-                <li key={item} className="flex gap-4 border-b border-line px-6 py-5 last:border-b-0">
-                  <span className="num text-sm text-gold">{String(index + 1).padStart(2, "0")}</span>
-                  <span className="text-sm">{item}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
         <div className={`${shell} pb-8`}>
           <DoctorsSection branchId={branchId} onBook={bookDoctor} />
         </div>
 
-        <section id="reviews" className="scroll-mt-32 border-y border-line bg-white py-16 lg:py-20">
+        <section id="reviews" className="scroll-mt-48 border-y border-line bg-white py-16 lg:py-20">
           <div className={shell}>
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-              <div>
+              <div className="min-w-0">
                 <Eyebrow>Reviews</Eyebrow>
-                <h2 className="mt-2 max-w-xl font-serif text-4xl leading-[0.98] sm:text-5xl">From the chair, treatment named.</h2>
+                <h2 className="mt-2 max-w-xl font-serif text-3xl leading-[0.98] sm:text-4xl lg:text-5xl">From the chair, treatment named.</h2>
               </div>
-              <div className="flex gap-4 overflow-x-auto">
+              <div className="flex min-w-0 gap-3 overflow-x-auto pb-1 lg:max-w-[50%]">
                 {(["All", ...treatmentCategories] as const).map((item) => {
                   const selected = reviewFilter === item;
                   return (
@@ -295,7 +266,7 @@ export default function HomePage() {
                       type="button"
                       aria-pressed={selected}
                       onClick={() => setReviewFilter(item)}
-                      className={`shrink-0 border-b pb-1 text-sm whitespace-nowrap ${selected ? "border-obsidian" : "border-transparent text-mist"}`}
+                      className={`inline-flex min-h-11 shrink-0 items-center border-b text-sm whitespace-nowrap ${selected ? "border-obsidian" : "border-transparent text-mist"}`}
                     >
                       {item === "All" ? "All treatments" : item}
                     </button>
@@ -305,25 +276,24 @@ export default function HomePage() {
             </div>
             <div className="mt-6 border-t border-line">
               {visibleReviews.map((review) => (
-                <figure key={review.id} className="grid gap-3 border-b border-line py-6 md:grid-cols-[180px_1fr]">
-                  <figcaption>
-                    <span className="num inline-flex items-center gap-1 text-[11px] tracking-[0.14em] text-teal-deep uppercase">
-                      <BadgeCheck className="h-3.5 w-3.5" aria-hidden />
+                <figure key={review.id} className="grid grid-cols-1 items-start gap-4 border-b border-line py-6 md:grid-cols-[minmax(0,1fr)_14rem] md:gap-10">
+                  <blockquote className="min-w-0 text-sm leading-6 text-obsidian">“{review.quote}”</blockquote>
+                  <figcaption className="flex min-w-0 flex-col gap-1.5 border-t border-line pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-6">
+                    <span className="num inline-flex items-center gap-1.5 text-xs tracking-[0.14em] text-teal-deep uppercase">
+                      <BadgeCheck className="h-3.5 w-3.5 shrink-0" aria-hidden />
                       Verified
                     </span>
-                    <p className="mt-2 text-sm">{review.name}</p>
-                    <p className="text-sm text-mist">
-                      {review.city} · {review.treatment}
-                    </p>
-                    <p className="num mt-2 text-[11px] text-gold" aria-label={`${review.rating} out of 5 stars`}>
+                    <p className="text-xs font-semibold text-obsidian">{review.name}</p>
+                    <p className="text-xs leading-5 text-mist">{review.city}</p>
+                    <p className="text-xs leading-5 text-mist">{review.treatment}</p>
+                    <p className="num text-xs text-gold" aria-label={`${review.rating} out of 5 stars`}>
                       {review.rating}.0 / 5
                     </p>
                   </figcaption>
-                  <blockquote className="text-xs leading-5 text-mist">“{review.quote}”</blockquote>
                 </figure>
               ))}
             </div>
-            <div className="mt-10 grid gap-4 border-t border-line pt-6 md:grid-cols-[180px_1fr]">
+            <div className="mt-10 grid grid-cols-1 gap-4 border-t border-line pt-6 md:grid-cols-[180px_minmax(0,1fr)]">
               <p className="num flex items-center gap-2 text-[11px] tracking-[0.16em] text-gold uppercase">
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
                 Insurance
@@ -338,19 +308,19 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="faq" className={`${shell} scroll-mt-32 py-16 lg:py-24`}>
-          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-            <div>
+        <section id="faq" className={`${shell} scroll-mt-48 py-16 lg:py-24`}>
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+            <div className="min-w-0">
               <Eyebrow>Questions</Eyebrow>
-              <h2 className="mt-2 font-serif text-4xl leading-[0.98] sm:text-5xl">Before the family books.</h2>
+              <h2 className="mt-2 font-serif text-3xl leading-[0.98] sm:text-4xl lg:text-5xl">Before the family books.</h2>
             </div>
             <div className="border-t border-line">
               {faqs.map((item) => {
                 const open = item.id === faqId;
                 return (
                   <div key={item.id} className="border-b border-line">
-                    <button type="button" aria-expanded={open} onClick={() => setFaqId(open ? "" : item.id)} className="flex w-full items-center justify-between gap-6 py-5 text-left">
-                      <span className="font-serif text-xl leading-snug">{item.question}</span>
+                    <button type="button" aria-expanded={open} onClick={() => setFaqId(open ? "" : item.id)} className="flex min-h-11 w-full items-center justify-between gap-4 py-5 text-left sm:gap-6">
+                      <span className="min-w-0 font-serif text-lg leading-snug sm:text-xl">{item.question}</span>
                       <ChevronDown className={`h-5 w-5 shrink-0 text-mist transition-transform ${open ? "rotate-180" : ""}`} />
                     </button>
                     <div className={`grid transition-[grid-template-rows] duration-300 ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
@@ -368,9 +338,9 @@ export default function HomePage() {
         <section className={`${shell} pb-20`}>
           <div className="border-t border-line">
             {branches.map((item) => (
-              <address key={item.id} className="grid gap-1 border-b border-line py-4 text-sm not-italic sm:grid-cols-[240px_1fr]">
+              <address key={item.id} className="grid grid-cols-1 gap-1 border-b border-line py-4 text-sm not-italic sm:grid-cols-[minmax(0,240px)_minmax(0,1fr)]">
                 <p>{item.name}</p>
-                <a href={item.mapHref} target="_blank" rel="noreferrer" className="text-mist hover:text-obsidian">
+                <a href={item.mapHref} target="_blank" rel="noreferrer" className="break-words text-mist hover:text-obsidian">
                   {item.address}
                 </a>
               </address>
@@ -389,7 +359,7 @@ export default function HomePage() {
         </section>
       </main>
       <footer className="border-t border-line">
-        <div className={`${shell} flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between`}>
+        <div className={`${shell} flex flex-col gap-4 py-8 md:flex-row md:items-center md:justify-between`}>
           <p className="font-serif text-2xl leading-none">{clinic.shortName}</p>
           <p className="max-w-xl text-xs leading-5 text-mist">
             {clinic.name}. Appointments on this page are saved in your browser. Swelling, bleeding, or trauma: call {clinic.helpline}. If breathing is difficult, call 112.
@@ -435,13 +405,13 @@ export default function HomePage() {
 function TechCard({ title, image, alt }: { title: string; image: string; alt: string }) {
   const [failed, setFailed] = useState(false);
   return (
-    <article className="grid grid-cols-[92px_1fr] items-center gap-4 border-b border-line py-4">
+    <article className="grid grid-cols-[72px_minmax(0,1fr)] items-center gap-3 border-b border-line py-4 sm:grid-cols-[92px_minmax(0,1fr)] sm:gap-4">
       <div className="relative aspect-square bg-[#1c2422]">
         {failed ? null : (
           <Image src={image} alt={alt} fill sizes="92px" className="object-cover" onError={() => setFailed(true)} />
         )}
       </div>
-      <h3 className="font-serif text-xl leading-[1.05]">{title}</h3>
+      <h3 className="min-w-0 font-serif text-lg leading-snug sm:text-xl sm:leading-[1.05]">{title}</h3>
     </article>
   );
 }

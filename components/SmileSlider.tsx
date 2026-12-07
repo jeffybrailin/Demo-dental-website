@@ -116,8 +116,8 @@ export function SmileSlider({ image, alt, title, doctor, city, note }: SmileSlid
         </div>
       </div>
       <figcaption className="border border-t-0 border-line px-4 py-4">
-        <p className="font-serif text-2xl leading-[1.05]">{title}</p>
-        <p className="mt-2 text-sm text-teal-deep">
+        <p className="font-serif text-xl leading-snug sm:text-2xl sm:leading-[1.05]">{title}</p>
+        <p className="mt-2 text-sm leading-6 break-words text-teal-deep">
           {doctor} · {city}
         </p>
         <p className="mt-3 text-sm leading-6 text-mist">{note}</p>

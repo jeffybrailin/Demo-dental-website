@@ -209,20 +209,20 @@ export function BookingModal({ request, existing, onClose, onSave }: BookingModa
         data-testid="booking-modal"
         className="flex max-h-[min(780px,100dvh)] w-full max-w-xl flex-col overflow-hidden rounded-t-[2px] border border-line bg-white sm:max-h-[min(780px,calc(100dvh-3rem))] sm:rounded-[2px]"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">
+        <div className="flex items-start justify-between gap-4 border-b border-line px-4 py-4 sm:px-6">
           <div>
             <p className="num text-[11px] tracking-[0.18em] text-gold uppercase">
               Step {step} of 4 · {stepNames[step - 1]}
             </p>
-            <h2 id="booking-title" className="mt-1 font-serif text-3xl leading-[0.98]">
+            <h2 id="booking-title" className="mt-1 font-serif text-2xl leading-[0.98] sm:text-3xl">
               {step === 4 ? "You are on the book" : editingId ? "Reschedule this visit" : "Book an appointment"}
             </h2>
           </div>
-          <button type="button" onClick={onClose} className="grid h-10 w-10 place-items-center border border-line" aria-label="Close booking">
+          <button type="button" onClick={onClose} className="grid h-11 w-11 shrink-0 place-items-center border border-line" aria-label="Close booking">
             <X className="h-4 w-4" />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-6">
+        <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-6">
           {step === 1 ? (
             <div className="space-y-6">
               <fieldset>
@@ -396,7 +396,7 @@ export function BookingModal({ request, existing, onClose, onSave }: BookingModa
                 href={receiptWhatsapp(receipt)}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 bg-obsidian px-5 py-3 text-sm text-white hover:bg-teal"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-obsidian px-4 py-3 text-sm text-white hover:bg-teal"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden />
                 Send Receipt to WhatsApp
@@ -410,9 +410,9 @@ export function BookingModal({ request, existing, onClose, onSave }: BookingModa
           ) : null}
         </div>
         {step < 4 ? (
-          <div className="flex items-center justify-between gap-3 border-t border-line px-5 py-4 sm:px-6">
+          <div className="flex items-center justify-between gap-3 border-t border-line px-4 py-4 sm:px-6">
             {step > 1 ? (
-              <button type="button" onClick={() => { setError(""); setStep((value) => value - 1); }} className="inline-flex items-center gap-1 text-sm text-mist">
+              <button type="button" onClick={() => { setError(""); setStep((value) => value - 1); }} className="inline-flex min-h-11 items-center gap-1 text-sm text-mist">
                 <ChevronLeft className="h-4 w-4" aria-hidden />
                 Back
               </button>
@@ -420,24 +420,24 @@ export function BookingModal({ request, existing, onClose, onSave }: BookingModa
               <span />
             )}
             {step === 1 ? (
-              <button type="button" data-testid="booking-next" onClick={continueBranch} className="bg-obsidian px-5 py-2.5 text-sm text-white hover:bg-teal">
+              <button type="button" data-testid="booking-next" onClick={continueBranch} className="inline-flex min-h-11 items-center bg-obsidian px-5 text-sm text-white hover:bg-teal">
                 Continue
               </button>
             ) : null}
             {step === 2 ? (
-              <button type="button" data-testid="booking-next" onClick={continueSchedule} className="bg-obsidian px-5 py-2.5 text-sm text-white hover:bg-teal">
+              <button type="button" data-testid="booking-next" onClick={continueSchedule} className="inline-flex min-h-11 items-center bg-obsidian px-5 text-sm text-white hover:bg-teal">
                 Continue
               </button>
             ) : null}
             {step === 3 ? (
-              <button type="button" data-testid="booking-next" onClick={submit} className="bg-obsidian px-5 py-2.5 text-sm text-white hover:bg-teal">
+              <button type="button" data-testid="booking-next" onClick={submit} className="inline-flex min-h-11 items-center bg-obsidian px-5 text-sm text-white hover:bg-teal">
                 Confirm visit
               </button>
             ) : null}
           </div>
         ) : (
-          <div className="border-t border-line px-5 py-4 sm:px-6">
-            <button type="button" onClick={onClose} className="w-full border border-line px-5 py-2.5 text-sm">
+          <div className="border-t border-line px-4 py-4 sm:px-6">
+            <button type="button" onClick={onClose} className="min-h-11 w-full border border-line px-4 text-sm">
               Close
             </button>
           </div>

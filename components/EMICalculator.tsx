@@ -14,12 +14,12 @@ export function EMICalculator({ amount, onAmount }: EMICalculatorProps) {
   const monthly = monthlyInstallment(clamped, tenure);
 
   return (
-    <section id="emi" className="scroll-mt-32">
+    <section id="emi" className="scroll-mt-48">
       <div className="border-b border-line pb-4">
         <p className="num text-[11px] tracking-[0.18em] text-gold uppercase">0% No-Cost EMI</p>
-        <h2 className="mt-2 font-serif text-4xl leading-[0.98] sm:text-5xl">Interest stays at zero.</h2>
+        <h2 className="mt-2 font-serif text-3xl leading-[0.98] sm:text-4xl lg:text-5xl">Interest stays at zero.</h2>
       </div>
-      <div className="mt-6 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <div className="flex items-end justify-between gap-4 border-b border-line pb-3">
             <label htmlFor="emi-cost" className="text-sm text-mist">
@@ -55,7 +55,7 @@ export function EMICalculator({ amount, onAmount }: EMICalculatorProps) {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setTenure(months)}
-                  className={`num flex-1 border-r border-line px-2 py-2 text-sm last:border-r-0 ${selected ? "bg-obsidian text-white" : "hover:bg-white"}`}
+                  className={`num min-h-11 flex-1 border-r border-line px-2 text-sm last:border-r-0 ${selected ? "bg-obsidian text-white" : "hover:bg-white"}`}
                 >
                   {months} mo
                 </button>
@@ -64,7 +64,8 @@ export function EMICalculator({ amount, onAmount }: EMICalculatorProps) {
           </div>
           <p className="num mt-4 text-[11px] tracking-wide text-mist uppercase">{emiBanks.join("  ·  ")}</p>
         </div>
-        <table className="w-full border-collapse text-sm">
+        <div className="min-w-0 overflow-x-auto">
+        <table className="w-full min-w-[20rem] border-collapse text-xs sm:text-sm">
           <caption className="sr-only">Zero-interest schedule for the selected treatment cost</caption>
           <thead>
             <tr className="num border-b border-line text-left text-[10px] tracking-[0.16em] text-mist uppercase">
@@ -98,6 +99,7 @@ export function EMICalculator({ amount, onAmount }: EMICalculatorProps) {
             })}
           </tbody>
         </table>
+        </div>
       </div>
       <p className="mt-4 max-w-2xl text-xs leading-5 text-mist">
         Illustrative 0% schedule for plans from ₹10,000. The desk confirms the partner bank at the visit. It is not a loan until that bank approves it.
