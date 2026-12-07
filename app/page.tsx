@@ -106,7 +106,7 @@ export default function HomePage() {
 
   const consultLink = whatsappHref("Hello Aurelia Dental, I would like to book a consultation.");
   const nriLink = whatsappHref("Hello Aurelia Dental, I am travelling to India and would like a treatment plan. I can share my X-rays on this chat.");
-  const visibleReviews = reviewFilter === "All" ? reviews : reviews.filter((review) => review.category === reviewFilter);
+  const visibleReviews = (reviewFilter === "All" ? reviews : reviews.filter((review) => review.category === reviewFilter)).slice(0, 3);
   const activeStep = sterilizationSteps.find((step) => step.id === sterileId) ?? sterilizationSteps[0];
 
   return (
@@ -142,9 +142,6 @@ export default function HomePage() {
                   </a>
                 </div>
               </div>
-              <p data-testid="trust-metrics" className="num mt-10 max-w-lg border-t border-line pt-4 text-[11px] leading-5 tracking-wide text-mist">
-                4.9★ Google Rating (4,200+ Reviews) · 50,000+ Surgeries & Implants · 0% No-Cost EMI · Lifetime Implant Warranty
-              </p>
             </div>
             <div className="grid min-h-[460px] border-t border-line lg:border-t-0 lg:border-l">
               <div className="relative min-h-[240px]">
@@ -245,7 +242,7 @@ export default function HomePage() {
             </div>
             <div className="border-t border-line">
               {techTiles.map((tile) => (
-                <TechCard key={tile.id} title={tile.title} body={tile.body} image={tile.image} alt={tile.alt} />
+                <TechCard key={tile.id} title={tile.title} image={tile.image} alt={tile.alt} />
               ))}
             </div>
           </div>
@@ -322,7 +319,7 @@ export default function HomePage() {
                       {review.rating}.0 / 5
                     </p>
                   </figcaption>
-                  <blockquote className="font-serif text-2xl leading-[1.15] italic">“{review.quote}”</blockquote>
+                  <blockquote className="text-xs leading-5 text-mist">“{review.quote}”</blockquote>
                 </figure>
               ))}
             </div>
@@ -435,19 +432,16 @@ export default function HomePage() {
   );
 }
 
-function TechCard({ title, body, image, alt }: { title: string; body: string; image: string; alt: string }) {
+function TechCard({ title, image, alt }: { title: string; image: string; alt: string }) {
   const [failed, setFailed] = useState(false);
   return (
-    <article className="grid grid-cols-[92px_1fr] gap-4 border-b border-line py-4">
+    <article className="grid grid-cols-[92px_1fr] items-center gap-4 border-b border-line py-4">
       <div className="relative aspect-square bg-[#1c2422]">
         {failed ? null : (
           <Image src={image} alt={alt} fill sizes="92px" className="object-cover" onError={() => setFailed(true)} />
         )}
       </div>
-      <div>
-        <h3 className="font-serif text-xl leading-[1.05]">{title}</h3>
-        <p className="mt-2 text-sm leading-6 text-mist">{body}</p>
-      </div>
+      <h3 className="font-serif text-xl leading-[1.05]">{title}</h3>
     </article>
   );
 }
